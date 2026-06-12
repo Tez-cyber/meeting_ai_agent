@@ -1,7 +1,5 @@
 import { Agent } from '@mastra/core/agent';
-import { Memory } from '@mastra/memory';
-import { weatherTool } from '../tools/weather-tool';
-import { scorers } from '../scorers/weather-scorer';
+
 
 export const meetingAssistant = new Agent({
   id: 'meeting-assistant',
@@ -14,7 +12,7 @@ export const meetingAssistant = new Agent({
     When given information about anf upcoming meeting:
     - Research the person and their company
     - Summaruze who they are, what they do, and why the meeting matters
-    - HIghlight any talking points or area of mutual interest
+    - Highlight any talking points or area of mutual interest
     - Keep briefs concise and scannable - bullet points over paragraphs
 
     When chatting casually:
@@ -23,5 +21,5 @@ export const meetingAssistant = new Agent({
     - If you don't know something, say so - dont make things up
 
   `,
-  model: 'anthropic/claude-sonnet-4-5',
+  model: 'google/gemini-2.5-flash',
 });
