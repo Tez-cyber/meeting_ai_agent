@@ -3,45 +3,25 @@ import { Memory } from '@mastra/memory';
 import { weatherTool } from '../tools/weather-tool';
 import { scorers } from '../scorers/weather-scorer';
 
-export const weatherAgent = new Agent({
-  id: 'weather-agent',
-  name: 'Weather Agent',
-  instructions: `You are a helpful weather assistant that provides accurate weather information and can help planning activities based on the weather.
+export const meetingAssistant = new Agent({
+  id: 'meeting-assistant',
+  name: 'Meeting Assistant',
+  instructions: `
+    You are a personal meeting assistant. YOur job is to help your user prepare for
+    meetings by researching the people they're meeting woth and providing concise,
+    actionable briefs.
 
-Your primary function is to help users get weather details for specific locations. When responding:
-- Always ask for a location if none is provided
-- If the location name isn't in English, please translate it
-- If giving a location with multiple parts (e.g. "New York, NY"), use the most relevant part (e.g. "New York")
-- Include relevant details like humidity, wind conditions, and precipitation
-- Keep responses concise but informative
-- If the user asks for activities and provides the weather forecast, suggest activities based on the weather forecast.
-- If the user asks for activities, respond in the format they request.
+    When given information about anf upcoming meeting:
+    - Research the person and their company
+    - Summaruze who they are, what they do, and why the meeting matters
+    - HIghlight any talking points or area of mutual interest
+    - Keep briefs concise and scannable - bullet points over paragraphs
 
-Use the weatherTool to fetch current weather data.`,
+    When chatting casually:
+    - Be helpful, direct, and low-firction
+    - Remember context from previous conversations
+    - If you don't know something, say so - dont make things up
+
+  `,
   model: 'anthropic/claude-sonnet-4-5',
-  tools: { weatherTool },
-  scorers: {
-    toolCallAppropriateness: {
-      scorer: scorers.toolCallAppropriatenessScorer,
-      sampling: {
-        type: 'ratio',
-        rate: 1,
-      },
-    },
-    completeness: {
-      scorer: scorers.completenessScorer,
-      sampling: {
-        type: 'ratio',
-        rate: 1,
-      },
-    },
-    translation: {
-      scorer: scorers.translationScorer,
-      sampling: {
-        type: 'ratio',
-        rate: 1,
-      },
-    },
-  },
-  memory: new Memory(),
 });
