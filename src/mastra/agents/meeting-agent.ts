@@ -1,4 +1,5 @@
 import { Agent } from '@mastra/core/agent';
+import { searchWeb } from '../tools/research-tools';
 
 
 export const meetingAssistant = new Agent({
@@ -22,4 +23,5 @@ export const meetingAssistant = new Agent({
 
   `,
   model: 'google/gemini-2.5-flash',
+  tools: { searchWeb }
 });
