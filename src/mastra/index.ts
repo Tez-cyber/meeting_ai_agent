@@ -3,9 +3,16 @@ import { Mastra } from '@mastra/core/mastra';
 import { PinoLogger } from '@mastra/loggers';
 import { LibSQLStore } from '@mastra/libsql';
 import { meetingAssistant } from './agents/meeting-agent';
+import { registerApiRoute } from '@mastra/core/server';
 
 
 export const mastra = new Mastra({
+  server: {
+    cors: {
+      origin: ['https://df8c8zfg-4111.uks1.devtunnels.ms'],
+      credentials: true,
+    },
+  },
   agents: { meetingAssistant },
   storage: new LibSQLStore({
     id: "mastra-storage",
