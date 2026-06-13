@@ -27,6 +27,7 @@
     "@mastra/memory": "^1.20.2",
     "@mastra/observability": "^1.14.1",
     "chat": "^4.30.0",
+    "exa-js": "^2.13.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
