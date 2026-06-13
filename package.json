@@ -17,6 +17,8 @@
     "node": ">=22.13.0"
   },
   "dependencies": {
+    "@chat-adapter/slack": "^4.30.0",
+    "@chat-adapter/state-memory": "^4.30.0",
     "@mastra/core": "^1.41.0",
     "@mastra/duckdb": "^1.4.1",
     "@mastra/evals": "^1.2.4",
@@ -24,6 +26,7 @@
     "@mastra/loggers": "^1.1.2",
     "@mastra/memory": "^1.20.2",
     "@mastra/observability": "^1.14.1",
+    "chat": "^4.30.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
