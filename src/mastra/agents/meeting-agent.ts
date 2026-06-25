@@ -1,5 +1,6 @@
 import { Agent } from '@mastra/core/agent';
 import { searchWeb } from '../tools/research-tools';
+import { Memory } from '@mastra/memory';
 
 
 export const meetingAssistant = new Agent({
@@ -23,5 +24,11 @@ export const meetingAssistant = new Agent({
 
   `,
   model: 'google/gemini-2.5-flash',
-  tools: { searchWeb }
+  tools: { searchWeb },
+  // Messsage history: keeps last 10 messages in context
+  memory: new Memory({
+    options: {
+      lastMessages: 10
+    }
+  })
 });

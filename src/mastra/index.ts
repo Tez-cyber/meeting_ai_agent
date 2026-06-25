@@ -10,7 +10,7 @@ import { bot } from '../chat';
 export const mastra = new Mastra({
   server: {
     cors: {
-      origin: ['https://df8c8zfg-4111.uks1.devtunnels.ms'],
+      origin: ['https://85c7w9dn-4111.uks1.devtunnels.ms/'],
       credentials: true,
     },
     apiRoutes: [
