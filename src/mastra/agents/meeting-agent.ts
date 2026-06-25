@@ -25,7 +25,10 @@ export const meetingAssistant = new Agent({
     - If you don't know something, say so - dont make things up
 
   `,
-  model: 'google/gemini-2.5-flash',
+  model: {
+    id: "google/gemini-2.5-flash",
+    apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY
+  },
   tools: { searchWeb },
   // Messsage history: keeps last 10 messages in context
   memory: new Memory({
