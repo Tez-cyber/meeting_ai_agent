@@ -26,7 +26,7 @@ export const meetingAssistant = new Agent({
 
   `,
   model: {
-    id: "google/gemini-2.5-flash",
+    id: "google/gemini-3.5-flash",
     apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY
   },
   tools: { searchWeb },
