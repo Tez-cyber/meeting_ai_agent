@@ -1,6 +1,8 @@
 import { Agent } from '@mastra/core/agent';
 import { searchWeb } from '../tools/research-tools';
 import { Memory } from '@mastra/memory';
+import { LibSQLVector } from '@mastra/libsql';
+import { fastembed } from '@mastra/fastembed';
 
 
 export const meetingAssistant = new Agent({
@@ -27,6 +29,17 @@ export const meetingAssistant = new Agent({
   tools: { searchWeb },
   // Messsage history: keeps last 10 messages in context
   memory: new Memory({
+    // Vector store for semantic recall — stores message embeddings
+    // so the agent can search past conversations by meaning
+    vector: new LibSQLVector({
+      id: "memory-vector",
+      url: "file:./mastra.db",
+    }),
+
+    // local embedding model 
+    embedder: fastembed,
+
+    
     options: {
       lastMessages: 10,
 
