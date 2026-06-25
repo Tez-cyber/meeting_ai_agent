@@ -5,7 +5,7 @@ import { LibSQLStore } from '@mastra/libsql';
 import { meetingAssistant } from './agents/meeting-agent';
 import { registerApiRoute } from '@mastra/core/server';
 import { bot } from '../chat';
-import { initScheduler, registerTaskHandler } from '../scheduler';
+import { initScheduler, registerTaskHandler, scheduleTask } from '../scheduler';
 
 
 // Boot the scheduler (creates table + starts 30s polling)
@@ -70,6 +70,16 @@ export const mastra = new Mastra({
 
             const result = await meetingAssistant.generate(prompt);
             await slack.postMessage(threadId, { markdown: result.text });
+
+            // Schedule a follow-up message for when the meeting ends
+            if (payload.payload.endTime) {
+              scheduleTask(
+                `Follow up: ${attendee.name}`,
+                "follow-up",
+                payload.payload.endTime,
+                { threadId, message: "The meeting should be wrapping up! How did it go?" },
+              );
+            }
           }).catch((err) => {
             console.error("[cal] failed to post brief:", err);
           });
