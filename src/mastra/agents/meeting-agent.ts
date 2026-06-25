@@ -39,9 +39,17 @@ export const meetingAssistant = new Agent({
     // local embedding model 
     embedder: fastembed,
 
-    
+
     options: {
       lastMessages: 10,
+
+      // Semantic memory (long-term): searches past conversations by meaning
+      // using vector embeddings. If someone mentioned a topic weeks ago,
+      // the agent can find it.
+      semanticRecall: {
+        topK: 3,          // Retrieve the 3 most relevant past messages
+        messageRange: 2,   // Include 2 messages of surrounding context per match
+      },
 
 
       // Working memory: a persistent scratchpad the agent updates over time.
