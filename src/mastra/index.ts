@@ -5,7 +5,18 @@ import { LibSQLStore } from '@mastra/libsql';
 import { meetingAssistant } from './agents/meeting-agent';
 import { registerApiRoute } from '@mastra/core/server';
 import { bot } from '../chat';
+import { initScheduler, registerTaskHandler } from '../scheduler';
 
+
+// Boot the scheduler (creates table + starts 30s polling)
+initScheduler();
+
+// Register the follow-up handler: posts a message to the Slack thread
+registerTaskHandler("follow-up", async (payload) => {
+  const { threadId, message } = payload as { threadId: string; message: string };
+  const slack = bot.getAdapter("slack");
+  await slack.postMessage(threadId, { markdown: message });
+});
 
 export const mastra = new Mastra({
   server: {
